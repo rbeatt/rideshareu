@@ -1,0 +1,38 @@
+npx --no -- commitlint --edit $1 >/dev/null 2>&1 || {
+    RED=$(tput setaf 1)
+    GREEN=$(tput setaf 2)
+    YELLOW=$(tput setaf 3)
+    CYAN=$(tput setaf 6)
+    BOLD=$(tput bold)
+    RESET=$(tput sgr0)
+
+    echo ""
+    echo "${RED}${BOLD}Your commit message does not follow the required format.${RESET}"
+    echo ""
+
+    echo -e "${CYAN}${BOLD}\U0001F539 Required Format:${RESET} ${GREEN}<Prefix>: <Short Description>${RESET}"
+    echo "    - ${YELLOW}Prefix${RESET}: Specifies the type of change"
+    echo "    - ${YELLOW}Short Description${RESET}: Briefly describes the purpose of the commit"
+    echo ""
+
+    echo -e "${YELLOW}${BOLD}\U0001F538 Valid Prefixes:${RESET}"
+    echo "    - ${GREEN}CHORE${RESET}: Project maintenance or non-functional tasks"
+    echo "    - ${GREEN}SETUP${RESET}: Initial setup or configuration"
+    echo "    - ${GREEN}CONFIG${RESET}: Changes to configuration files or settings"
+    echo "    - ${GREEN}BUILD${RESET}: Build or dependency changes"
+    echo "    - ${GREEN}DOCS${RESET}: Documentation additions or updates"
+    echo ""
+
+    echo -e "${CYAN}${BOLD}\U0001F539 Example Commit Messages:${RESET}"
+    echo "    - ${GREEN}CHORE: Set up initial project structure${RESET}"
+    echo "    - ${GREEN}SETUP: Initialise project with basic folder structure${RESET}"
+    echo "    - ${GREEN}CONFIG: Update dependencies and package versions${RESET}"
+    echo "    - ${GREEN}BUILD: Add webpack and babel setup${RESET}"
+    echo "    - ${GREEN}DOCS: Add README and project overview${RESET}"
+    echo ""
+
+    echo "${RED}${BOLD}Please adjust your commit message and try again.${RESET}"
+    echo ""
+
+    exit 1
+}

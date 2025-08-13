@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+@plugin "tailwindcss-animate";
+
+@layer utilities {
+  .perspective {
+    perspective: 500px;
+  }
+
+  .rotate-y-\[45deg\] {
+    transform: rotateY(45deg);
+  }
+
+  .rotate-y-\[-45deg\] {
+    transform: rotateY(-45deg);
+  }
+}
+
+:root {
+  --background: 156 100% 100%;
+  --foreground: 156 5% 10%;
+  --card: 156 50% 100%;
+  --card-foreground: 156 5% 15%;
+  --popover: 156 100% 100%;
+  --popover-foreground: 156 100% 10%;
+  --primary: 156 100% 31%;
+  --primary-foreground: 0 0% 100%;
+  --primary-alt: 142 76% 36%;
+  --primary-alt-foreground: 0 0% 100%;
+  --secondary: 156 30% 90%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 118 30% 95%;
+  --muted-foreground: 156 5% 40%;
+  --accent: 118 30% 90%;
+  --accent-foreground: 156 5% 15%;
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 156 5% 100%;
+  --destructive-alt: 0 84% 60%;
+  --destructive-alt-foreground: 0 0% 100%;
+  --border: 156 30% 82%;
+  --input: 156 30% 50%;
+  --ring: 156 100% 31%;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-alt: hsl(var(--primary-alt));
+  --color-primary-alt-foreground: hsl(var(--primary-alt-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-alt: hsl(var(--destructive-alt));
+  --color-destructive-alt-foreground: hsl(var(--destructive-alt-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-slide-down: slide-down 0.2s ease-out;
+  --animate-fade-out: fade-out 0.2s ease-out;
+  --animate-menu-slide-in: slide-right 0.2s ease-out;
+  --animate-menu-slide-out: slide-out-right 0.2s ease-out;
+  --animate-toast-slide: toast-slide 3s forwards;
+
+  @keyframes slide-down {
+    0% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-right {
+    0% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-out-right {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes toast-slide {
+    0% {
+      opacity: 0;
+      transform: translateY(25%);
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+    90% {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(25%);
+    }
+  }
+
+  @keyframes heartPulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.3);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.heart-favourite {
+  animation: heartPulse 0.5s ease-in-out;
+}

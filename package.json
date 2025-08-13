@@ -1,0 +1,40 @@
+{
+  "name": "ride-share-u",
+  "private": true,
+  "engines": {
+    "node": ">=22.11",
+    "npm": ">=10.9"
+  },
+  "packageManager": "pnpm@10.6.2",
+  "scripts": {
+    "dev": "turbo dev",
+    "start": "turbo start",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "test:e2e": "turbo test:e2e",
+    "build": "turbo build",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,md,json}\"",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "axios": "1.8.2"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "19.8.0",
+    "@commitlint/config-conventional": "19.8.0",
+    "@types/node": "22.13.10",
+    "dotenv": "16.4.7",
+    "eslint": "9.22.0",
+    "eslint-config-prettier": "10.1.1",
+    "eslint-plugin-prettier": "5.2.3",
+    "husky": "9.1.7",
+    "jest": "29.7.0",
+    "lint-staged": "15.4.3",
+    "prettier": "3.5.3",
+    "prettier-plugin-organize-imports": "4.1.0",
+    "prettier-plugin-tailwindcss": "0.6.11",
+    "ts-jest": "29.2.6",
+    "turbo": "2.4.4",
+    "typescript": "5.8.2"
+  }
+}
